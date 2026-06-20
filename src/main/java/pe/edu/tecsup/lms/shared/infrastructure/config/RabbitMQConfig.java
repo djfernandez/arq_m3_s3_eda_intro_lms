@@ -11,9 +11,9 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  *
- *  Exchange :
- *  Queuue :
- *  Routing Key
+ * Exchange :
+ * Queuue :
+ * Routing Key
  */
 @Configuration
 public class RabbitMQConfig {
@@ -22,8 +22,11 @@ public class RabbitMQConfig {
 
     public static final String COURSE_QUEUE = "lms.queue.course";
 
+    public static final String PUBLISHED_QUEUE = "lms.queue.course.published";
+
     public static final String COURSE_CREATED_ROUTING_KEY = "lms.queue.course.created";
 
+    public static final String COURSE_PUBLISHED_ROUTING_KEY = "lms.queue.course.published";
 
     // Exchange
     @Bean
@@ -31,13 +34,11 @@ public class RabbitMQConfig {
         return new TopicExchange(EXCHANGE_NAME, true, false);
     }
 
-
     // Queue
     @Bean
     public Queue courseQueue() {
         return new Queue(COURSE_QUEUE, true);
     }
-
 
     // Bindings
     @Bean
@@ -50,11 +51,27 @@ public class RabbitMQConfig {
 
     }
 
+    // Queue
+    @Bean
+    public Queue coursePublishedQueue() {
+        return new Queue(PUBLISHED_QUEUE, true);
+    }
+
+    // Bindings
+    @Bean
+    public Binding coursePublishedBinding() {
+
+        return BindingBuilder
+                .bind(coursePublishedQueue()) // queue
+                .to(topicExchange()) // exchange
+                .with(COURSE_PUBLISHED_ROUTING_KEY);
+
+    }
+
     // Serializacion
     @Bean
     public MessageConverter jsonMessageConverter() {
-         return new Jackson2JsonMessageConverter();
+        return new Jackson2JsonMessageConverter();
     }
-
 
 }

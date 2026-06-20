@@ -1,16 +1,13 @@
 package pe.edu.tecsup.lms.courses.infrastructure.config;
 
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import pe.edu.tecsup.lms.courses.application.CreateCourseUseCase;
 
+import pe.edu.tecsup.lms.courses.application.CreateCourseUseCase;
 import pe.edu.tecsup.lms.courses.application.CreateCourseUseCaseImpl;
 import pe.edu.tecsup.lms.courses.application.PublishCourseUseCase;
 import pe.edu.tecsup.lms.courses.application.PublishCourseUseCaseImpl;
-
 import pe.edu.tecsup.lms.courses.domain.repository.CourseRepository;
-import pe.edu.tecsup.lms.shared.domain.event.EventPublisher;
 import pe.edu.tecsup.lms.shared.domain.event.RabbitMQEventPublisher;
 
 /**
@@ -23,7 +20,8 @@ import pe.edu.tecsup.lms.shared.domain.event.RabbitMQEventPublisher;
 public class BeanConfiguration {
 
     @Bean
-//    public CreateCourseUseCase createCourseUseCase(CourseRepository repository, EventPublisher eventPublisher) {
+    // public CreateCourseUseCase createCourseUseCase(CourseRepository repository,
+    // EventPublisher eventPublisher) {
     public CreateCourseUseCase createCourseUseCase(CourseRepository repository, RabbitMQEventPublisher eventPublisher) { // Cambio
 
         return new CreateCourseUseCaseImpl(repository, eventPublisher);
@@ -31,7 +29,8 @@ public class BeanConfiguration {
     }
 
     @Bean
-    public PublishCourseUseCase publishCourseUseCase(CourseRepository repository, EventPublisher eventPublisher) {
+    public PublishCourseUseCase publishCourseUseCase(CourseRepository repository,
+            RabbitMQEventPublisher eventPublisher) {
 
         return new PublishCourseUseCaseImpl(repository, eventPublisher);
 
